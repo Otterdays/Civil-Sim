@@ -1,0 +1,29 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs & debug output
+*.log
+npm-debug.log*
+debugs/
+
+# Node (if used for serve tooling)
+node_modules/
+
+# Build artifacts (if added later)
+dist/
+build/
+*.min.js

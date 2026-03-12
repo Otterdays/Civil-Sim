@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Civil Sticks Sim 1 - An autonomous civilization simulation game where AI-controlled civilizations grow and compete">
+    <title>Civil Sticks Sim 1 | Autonomous Civilization Simulator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Main Menu -->
+    <div id="main-menu">
+        <div class="menu-background"></div>
+        <div class="menu-content">
+            <h1 class="main-title">Civil Sticks Sim 1</h1>
+            <p class="subtitle">Rise of Civilizations</p>
+            
+            <div class="menu-buttons">
+                <button id="btn-start-game" class="menu-btn primary">Start New Game</button>
+                
+                <div class="menu-settings-group">
+                    <div class="setting-item">
+                        <label>World Size</label>
+                        <div class="range-control">
+                            <input type="range" id="setting-world-size" min="100" max="300" step="50" value="150">
+                            <span id="world-size-display">Normal (150x120)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <label>Civilizations</label>
+                        <div class="range-control">
+                            <input type="range" id="setting-civ-count" min="2" max="10" step="1" value="6">
+                            <span id="civ-count-display">6</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <footer class="menu-footer">
+                <p>v0.1.0 • Pre-Alpha Build</p>
+            </footer>
+        </div>
+    </div>
+
+    <div id="game-container" class="hidden">
+        <!-- Main Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Top HUD -->
+        <header id="top-hud">
+            <div class="hud-left">
+                <div class="era-badge">
+                    <span id="current-era">Ancient Era</span>
+                </div>
+                <div class="year-display">
+                    <span id="game-year">4000 BC</span>
+                </div>
+            </div>
+            <div class="hud-center">
+                <h1 class="game-title">Civil Sticks Sim 1</h1>
+            </div>
+            <div class="hud-right">
+                <div class="time-controls">
+                    <button id="btn-pause" class="control-btn" title="Pause">⏸</button>
+                    <button id="btn-play" class="control-btn active" title="Play">▶</button>
+                    <button id="btn-fast" class="control-btn" title="Fast">⏩</button>
+                    <button id="btn-ultra" class="control-btn" title="Ultra Fast">⚡</button>
+                </div>
+                <div class="speed-indicator">
+                    <span id="speed-label">1x</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Left Sidebar - Civilization List -->
+        <aside id="civ-sidebar">
+            <div class="sidebar-header">
+                <h2>🏛️ Civilizations</h2>
+            </div>
+            <div id="civ-list" class="civ-list">
+                <!-- Populated dynamically -->
+            </div>
+        </aside>
+
+        <!-- Right Panel - Selected Civ/City Details -->
+        <aside id="detail-panel" class="hidden">
+            <div class="panel-header">
+                <h2 id="detail-title">Details</h2>
+                <button id="close-detail" class="close-btn">&times;</button>
+            </div>
+            <div id="detail-content">
+                <!-- Populated dynamically -->
+            </div>
+        </aside>
+
+        <!-- Bottom Stats Bar -->
+        <footer id="bottom-bar">
+            <div class="stat-group">
+                <div class="stat">
+                    <span class="stat-icon">🌍</span>
+                    <span class="stat-label">World Size:</span>
+                    <span id="stat-world-size">100x100</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">🏙️</span>
+                    <span class="stat-label">Total Cities:</span>
+                    <span id="stat-total-cities">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">👥</span>
+                    <span class="stat-label">World Pop:</span>
+                    <span id="stat-world-pop">0</span>
+                </div>
+            </div>
+            <div class="stat-group">
+                <div class="stat">
+                    <span class="stat-icon">⚔️</span>
+                    <span class="stat-label">Wars:</span>
+                    <span id="stat-wars">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">🤝</span>
+                    <span class="stat-label">Alliances:</span>
+                    <span id="stat-alliances">0</span>
+                </div>
+            </div>
+            <div class="map-controls">
+                <button id="btn-zoom-in" class="map-btn">+</button>
+                <button id="btn-zoom-out" class="map-btn">−</button>
+                <button id="btn-reset-view" class="map-btn">⌂</button>
+            </div>
+        </footer>
+
+        <!-- Event Log -->
+        <div id="event-log">
+            <div class="log-header">
+                <span>📜 History</span>
+                <button id="toggle-log" class="toggle-btn">−</button>
+            </div>
+            <div id="log-content">
+                <!-- Events populated dynamically -->
+            </div>
+        </div>
+
+        <!-- Mini Map -->
+        <div id="minimap-container">
+            <canvas id="minimap"></canvas>
+        </div>
+    </div>
+
+    <!-- Game Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/terrain.js"></script>
+    <script src="js/resources.js"></script>
+    <script src="js/city.js"></script>
+    <script src="js/civilization.js"></script>
+    <script src="js/technology.js"></script>
+    <script src="js/diplomacy.js"></script>
+    <script src="js/units.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/devtools.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civil Sticks Sim 1 Test Suite</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: #0a0e14;
+            color: #e8e6e3;
+            padding: 40px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        h1 {
+            color: #d4a853;
+            border-bottom: 2px solid #d4a853;
+            padding-bottom: 10px;
+        }
+
+        .controls {
+            margin: 20px 0;
+        }
+
+        button {
+            background: rgba(212, 168, 83, 0.2);
+            border: 1px solid #d4a853;
+            color: #d4a853;
+            padding: 12px 24px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background: rgba(212, 168, 83, 0.4);
+        }
+
+        #results {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .summary {
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .summary.pass {
+            background: rgba(74, 222, 128, 0.2);
+            border: 1px solid #4ade80;
+        }
+
+        .summary.fail {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+        }
+
+        .test-item {
+            padding: 8px 12px;
+            margin: 4px 0;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .test-item.pass {
+            border-left: 3px solid #4ade80;
+        }
+
+        .test-item.fail {
+            border-left: 3px solid #ef4444;
+        }
+
+        .test-suite {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .test-error {
+            color: #ef4444;
+            font-size: 12px;
+            margin-top: 4px;
+            padding-left: 20px;
+        }
+
+        .loading {
+            color: #d4a853;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🧪 Civil-Sim Test Suite</h1>
+
+    <div class="controls">
+        <button onclick="runTests()">▶️ Run All Tests</button>
+        <button onclick="clearResults()">🗑️ Clear Results</button>
+    </div>
+
+    <div id="results">
+        <p style="color: #888;">Click "Run All Tests" to start...</p>
+    </div>
+
+    <!-- Load game files first -->
+    <script src="../js/utils.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/terrain.js"></script>
+    <script src="../js/resources.js"></script>
+    <script src="../js/city.js"></script>
+    <script src="../js/civilization.js"></script>
+    <script src="../js/technology.js"></script>
+    <script src="../js/diplomacy.js"></script>
+
+    <!-- Load test framework and tests -->
+    <script src="test-runner.js"></script>
+    <script src="core-tests.js"></script>
+
+    <script>
+        async function runTests() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<p class="loading">⏳ Running tests...</p>';
+
+            // Small delay for UI update
+            await new Promise(resolve => setTimeout(resolve, 100));
+
+            const results = await TestRunner.run();
+
+            let html = '';
+
+            // Summary
+            const allPassed = results.failed === 0;
+            html += `<div class="summary ${allPassed ? 'pass' : 'fail'}">`;
+            html += `${allPassed ? '✅' : '❌'} `;
+            html += `<strong>${results.passed}</strong> passed, `;
+            html += `<strong>${results.failed}</strong> failed `;
+            html += `(${results.total} total)`;
+            html += '</div>';
+
+            // Individual results
+            let currentSuite = null;
+            for (const result of results.results) {
+                if (result.suite !== currentSuite) {
+                    if (currentSuite !== null) html += '</div>';
+                    html += `<h3 style="color: #d4a853; margin-top: 20px;">${result.suite || 'General'}</h3>`;
+                    currentSuite = result.suite;
+                }
+
+                html += `<div class="test-item ${result.passed ? 'pass' : 'fail'}">`;
+                html += `${result.passed ? '✅' : '❌'} ${result.name}`;
+                if (!result.passed && result.error) {
+                    html += `<div class="test-error">→ ${result.error}</div>`;
+                }
+                html += '</div>';
+            }
+
+            resultsDiv.innerHTML = html;
+        }
+
+        function clearResults() {
+            document.getElementById('results').innerHTML = '<p style="color: #888;">Results cleared.</p>';
+            TestRunner.clear();
+            // Reload tests
+            const script = document.createElement('script');
+            script.src = 'core-tests.js?' + Date.now();
+            document.body.appendChild(script);
+        }
+    </script>
+</body>
+
+</html>
